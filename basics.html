@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Accessibility Basics | Accessible by Design</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="navigation.js" defer></script>
+</head>
+
+<body class="content-page">
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Accessible by Design</h1>
+
+        <nav aria-label="Main navigation">
+            <button type="button" id="menu-toggle" aria-controls="navigation-links" aria-expanded="true" hidden>
+                Menu
+            </button>
+
+            <ul id="navigation-links">
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+                <li>
+                    <a href="basics.html" aria-current="page">
+                        Accessibility Basics
+                    </a>
+                </li>
+                <li>
+                    <a href="try-it.html">Try It</a>
+                </li>
+                <li>
+                    <a href="checklist.html">Checklist</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <h2>Accessibility Basics</h2>
+
+        <p>
+            Small design choices can make websites easier to use.
+            Explore these basics to learn about readable text,
+            clear navigation, keyboard access, images, and forms.
+        </p>
+
+        <img src="images/basics-inventor.png" alt="" class="page-illustration" width="1672" height="941">
+
+        <p class="illustration-caption">
+            Every invention starts with the basics. Discover how readable
+            text, clear navigation, and helpful descriptions support
+            accessibility.
+        </p>
+
+        <section>
+            <h3 id="readable-text">Readable Text</h3>
+
+            <p>
+                Visitors may need to enlarge text to read it comfortably.
+                A page should allow text to grow without hiding information
+                or making controls difficult to use.
+            </p>
+
+            <div class="example-box">
+                <h4>Example: Make instructions easier to scan</h4>
+
+                <p>
+                    <strong>One long instruction:</strong>
+                    Open the Try It page, find the text-size example,
+                    select Larger Text, and then select Reset Text
+                    to return the sample to its original size.
+                </p>
+
+                <p>
+                    <strong>The same instruction in steps:</strong>
+                </p>
+
+                <ol>
+                    <li>Open the Try It page.</li>
+                    <li>Find the text-size example.</li>
+                    <li>Select Larger Text.</li>
+                    <li>Select Reset Text to restore the original size.</li>
+                </ol>
+
+                <p>
+                    Breaking a task into short steps can make it easier
+                    to find your place and follow the instructions.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h3 id="color-contrast">Color and Contrast</h3>
+
+            <p>
+                Text needs enough contrast against its background to be
+                readable. Color should also have another way of communicating
+                its meaning. An error message, for example, should explain
+                the problem instead of only turning a field red.
+            </p>
+
+            <div class="example-box">
+                <h4>Example: Readable text in two themes</h4>
+
+                <p class="theme-sample">
+                    Light sample: dark text stands out against a light background.
+                </p>
+
+                <p class="theme-sample dark-theme">
+                    Dark sample: light text stands out against a dark background.
+                </p>
+
+                <p>
+                    Both examples use contrasting text and background colors.
+                    A light or dark theme still needs readable text.
+                </p>
+
+                <p>
+                    <strong>Color is only part of the message:</strong>
+                    a form error should include words such as
+                    “Enter an email address, such as learner@example.com,”
+                    rather than only changing a field's border color.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h3 id="clear-navigation">Clear Navigation</h3>
+
+            <p>
+                Use clear labels and keep navigation consistent across
+                pages. Visitors should be able to understand where they
+                are and where each link will take them.
+            </p>
+
+            <div class="example-box">
+                <h4>Example: Make link wording clear</h4>
+
+                <p>
+                    <strong>Less descriptive:</strong>
+                    “Click here”
+                </p>
+
+                <p>
+                    <strong>More descriptive:</strong>
+                    “Read the accessibility checklist”
+                </p>
+
+                <p>
+                    Descriptive wording tells visitors where a link will
+                    take them. It also helps when someone uses a screen
+                    reader to browse a list of links.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h3 id="image-descriptions">Image Descriptions</h3>
+
+            <p>
+                Meaningful images need text alternatives that communicate
+                their purpose. These alternatives help people understand
+                information they cannot see in the image.
+            </p>
+
+            <div class="example-box">
+                <h4>Example: Describe an image's purpose</h4>
+
+                <p>
+                    Imagine a photo used to demonstrate keyboard navigation.
+                    Alternative text such as <code>alt="photo"</code>
+                    would tell the visitor very little.
+                </p>
+
+                <p>
+                    If the important detail is how the keyboard is being used,
+                    a more useful description could be
+                    <code>alt="Hands using a keyboard to navigate a website."</code>
+                </p>
+
+                <p>
+                    <strong>Decorative images are different.</strong>
+                    The inventor illustrations on this website set the scene;
+                    the lessons and instructions are provided in the page text.
+                    They use <code>alt=""</code> so screen readers can skip them.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h3 id="helpful-forms">Helpful Forms</h3>
+
+            <p>
+                Form fields need clear labels and instructions.
+                When something needs correcting, a message should
+                identify the problem and help the visitor fix it.
+            </p>
+
+            <div class="example-box">
+                <h4>Example: Help someone complete an email field</h4>
+
+                <p>
+                    <strong>Visible label:</strong>
+                    Email address (required)
+                </p>
+
+                <p>
+                    <strong>Instruction before entering information:</strong>
+                    Use a made-up address, such as learner@example.com.
+                </p>
+
+                <p>
+                    <strong>Helpful error wording:</strong>
+                    Enter an email address that includes a name and a domain,
+                    such as learner@example.com.
+                </p>
+
+                <p>
+                    The label identifies the field, the instruction explains
+                    what to enter, and the error message helps the visitor
+                    correct a mistake. Browser validation messages may use
+                    different wording.
+                </p>
+
+                <p>
+                    Try the <a href="try-it.html#practice-form">practice form</a>
+                    to explore required-field and email-format checks.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h3>Keyboard Access</h3>
+
+            <p>
+                People may use a keyboard instead of a mouse.
+                Links, buttons, and form controls should be reachable
+                and usable with the keyboard.
+            </p>
+
+            <div class="example-box">
+                <h4>Try it: Navigate without a mouse</h4>
+
+                <ol>
+                    <li>
+                        Press Tab until a navigation link is focused.
+                    </li>
+                    <li>
+                        Look for the outline showing which link is focused.
+                    </li>
+                    <li>
+                        Press Shift + Tab to move to the previous control.
+                    </li>
+                    <li>
+                        Press Tab to return to the link, then press
+                        Enter to open it.
+                    </li>
+                </ol>
+
+                <p>
+                    Enter activates a focused link. Standard buttons
+                    can be activated with Enter or the Space bar.
+                </p>
+            </div>
+        </section>
+
+        <nav class="next-step" aria-label="Continue learning">
+            <h2>Put the basics into practice</h2>
+
+            <p>
+                Explore interactive examples of text size,
+                color themes, and helpful forms.
+            </p>
+
+            <a href="try-it.html" class="button-link">
+                Try the interactive examples
+            </a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>A website project by Aaron Kuehl.</p>
+    </footer>
+</body>
+
+</html>

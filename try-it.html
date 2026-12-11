@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Try It | Accessible by Design</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="navigation.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body class="content-page">
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Accessible by Design</h1>
+
+        <nav aria-label="Main navigation">
+            <button type="button" id="menu-toggle" aria-controls="navigation-links" aria-expanded="true" hidden>
+                Menu
+            </button>
+
+            <ul id="navigation-links">
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+                <li>
+                    <a href="basics.html">Accessibility Basics</a>
+                </li>
+                <li>
+                    <a href="try-it.html" aria-current="page">Try It</a>
+                </li>
+                <li>
+                    <a href="checklist.html">Checklist</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <h2>Try It</h2>
+
+        <p>
+            Explore how small changes affect your experience.
+            Try changing text size, comparing color themes,
+            and completing a practice form.
+        </p>
+
+        <img src="images/try-it-inventor.png" alt="" class="page-illustration" width="1672" height="941">
+
+        <p class="illustration-caption">
+            Step up to the workbench. Experiment with text size,
+            color themes, and forms to see how different design
+            choices affect your experience.
+        </p>
+        <section>
+            <h3>Changing Text Size</h3>
+            <p>
+                Select Larger Text to enlarge the sample paragraph.
+                Select Reset Text to return it to its original size.
+            </p>
+
+            <button type="button" id="larger-text">Larger Text</button>
+            <button type="button" id="reset-text">Reset Text</button>
+
+            <p id="sample-text">
+                Everyone has different reading preferences.
+                Text should be able to grow while the surrounding
+                layout continues to work.
+            </p>
+        </section>
+
+        <section>
+            <h3>Comparing Color Themes</h3>
+            <p>
+                Switch between light and dark backgrounds.
+                Notice how each option feels to read.
+            </p>
+
+            <button type="button" id="light-theme-button" aria-controls="theme-sample" aria-pressed="true">
+                Light Theme
+            </button>
+
+            <button type="button" id="dark-theme-button" aria-controls="theme-sample" aria-pressed="false">
+                Dark Theme
+            </button>
+
+            <p id="theme-sample" class="theme-sample">
+                Different people prefer different color combinations.
+                In either theme, text needs to stand out clearly
+                against its background.
+            </p>
+        </section>
+        <section>
+            <h3>Practicing with Forms</h3>
+            <p>
+                This practice form does not send your information anywhere.
+                Use a made-up name and an example email address.
+                Leave a required field empty, then select Check Form
+                to see the browser's feedback.
+            </p>
+
+            <form id="practice-form" class="practice-form">
+                <label for="practice-name">Name (required)</label>
+                <input type="text" id="practice-name" required>
+
+                <label for="practice-email">
+                    Email address (required)
+                </label>
+
+                <p id="email-hint" class="field-hint">
+                    Use a made-up address, such as learner@example.com.
+                </p>
+
+                <input type="email" id="practice-email" aria-describedby="email-hint" required>
+
+                <button type="submit">Check Form</button>
+
+                <p id="form-feedback" role="status"></p>
+            </form>
+        </section>
+        <nav class="next-step" aria-label="Continue learning">
+            <h2>Review what you have learned</h2>
+
+            <p>
+                Use the accessibility checklist to practice
+                reviewing a website.
+            </p>
+
+            <a href="checklist.html" class="button-link">
+                Review the accessibility checklist
+            </a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>A website project by Aaron Kuehl.</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,592 @@
+/* BASE: sizing, Helvetica-style typography, and workshop colors. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    background-color: #f5efe3;
+    color: #28343b;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.3;
+}
+
+header h1,
+h2,
+h3,
+a {
+    color: #174e52;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* LAYOUT: centered page areas and spacing. */
+header,
+main,
+footer {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: none;
+    padding: 1.5rem clamp(1.5rem, 5vw, 4rem);
+    background-color: #123d41;
+    border-bottom: 4px solid #a77b36;
+}
+
+header h1 {
+    margin: 0;
+    color: #fffdf7;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+footer {
+    border-top: 1px solid #c7b998;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+/* KEYBOARD ACCESS: focus outlines and the skip link. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #174e52;
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link:focus {
+    position: static;
+    display: block;
+    width: fit-content;
+    height: auto;
+    max-width: calc(100% - 3rem);
+    margin: 1rem auto;
+    padding: 0.75rem 1rem;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    background-color: #ffffff;
+    color: #174a7e;
+    border: 2px solid #174a7e;
+}
+
+/* NAVIGATION: comfortable links against the dark header. */
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+header nav ul {
+    margin: 0;
+}
+
+header nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.65rem 1rem;
+    border-radius: 0.5rem;
+    color: #fffdf7;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+header nav a:hover {
+    background-color: #24585c;
+}
+
+header nav a[aria-current="page"] {
+    background-color: #e4c78e;
+    color: #123d41;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3rem;
+}
+
+header a:focus-visible,
+header button:focus-visible {
+    outline: 3px solid #fffdf7;
+    outline-offset: 4px;
+}
+
+nav ul[hidden] {
+    display: none;
+}
+
+/* BUTTONS: regular controls, selected themes, and action links. */
+button {
+    min-height: 2.75rem;
+    padding: 0.625rem 1rem;
+    border: 2px solid #174e52;
+    border-radius: 0.4rem;
+    background-color: #fffdf7;
+    color: #174e52;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e2eeea;
+}
+
+button[aria-pressed="true"] {
+    background-color: #174e52;
+    color: #ffffff;
+}
+
+.button-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    background-color: #174e52;
+    color: #ffffff;
+    border-radius: 0.4rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.button-link:hover,
+button[aria-pressed="true"]:hover {
+    background-color: #103b3e;
+}
+
+/* HOME: a wider introduction with text beside the artwork. */
+
+.home-page main,
+.home-page footer {
+    max-width: 72rem;
+}
+
+.home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 0 2rem;
+    border-bottom: 1px solid #c7b998;
+}
+
+.hero-copy .eyebrow {
+    margin: 0 0 1rem;
+    color: #174e52;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-copy h2 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.12;
+}
+
+.hero-copy .lead {
+    font-size: 1.125rem;
+}
+
+.hero-copy>p:last-child {
+    margin-bottom: 0;
+}
+
+.hero-visual .illustration-caption {
+    margin-bottom: 0;
+}
+
+.hero-start {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+@media (min-width: 60rem) {
+    .home-hero {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1.2fr);
+        column-gap: 3rem;
+    }
+}
+
+/* CONTENT CARDS: Home choices and the other pages' sections. */
+.topic-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.topic-card,
+.content-page main>section {
+    background-color: #fffdf7;
+    border: 1px solid #c7b998;
+    border-radius: 0.6rem;
+    box-shadow: 0 4px 12px rgba(65, 48, 25, 0.08);
+}
+
+.topic-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.5rem;
+    border-top: 4px solid #174e52;
+    background: linear-gradient(145deg,
+            #fffdf7 65%,
+            #edf3ef);
+}
+
+.topic-card:nth-child(2) {
+    border-top-color: #a77b36;
+}
+
+.topic-card h3 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+.topic-card h3 a {
+    display: inline-block;
+    min-height: 2.75rem;
+    padding: 0.25rem 0;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2rem;
+}
+
+.topic-card:hover,
+.topic-card:focus-within {
+    border-color: #174e52;
+    box-shadow: 0 8px 20px rgba(18, 61, 65, 0.15);
+}
+
+/* Give each learning page a stronger visual introduction. */
+
+.content-page main>h2 {
+    margin: 0.5rem 0 1rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+}
+
+.content-page main>h2+p {
+    max-width: 65ch;
+    margin-bottom: 1.5rem;
+    font-size: 1.125rem;
+}
+
+/* Distinguish lessons and activities with a teal accent. */
+
+.content-page main>section {
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border-left: 4px solid #174e52;
+}
+
+.content-page main>section>h3 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+.topic-card h3,
+.content-page main>section>h3 {
+    margin-top: 0;
+}
+
+.topic-card p {
+    margin-bottom: 0;
+}
+
+.about-project {
+    padding-top: 1.5rem;
+    border-top: 1px solid #c7b998;
+}
+
+.about-project p {
+    max-width: 65ch;
+}
+
+/* ILLUSTRATIONS: responsive images and their introductions. */
+.page-illustration {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 1.5rem;
+    border: 2px solid #a77b36;
+    border-radius: 0.6rem;
+    box-shadow: 0 6px 18px rgba(65, 48, 25, 0.15);
+}
+
+.illustration-caption {
+    margin: 0 0 2rem;
+    padding: 1rem 1.25rem;
+    background-color: #fffdf7;
+    color: #28343b;
+    border-left: 4px solid #a77b36;
+    border-radius: 0 0.4rem 0.4rem 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+/* LEARNING CONTENT: examples and links to the next page. */
+.example-box {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #edf3ef;
+    border: 1px solid #aac1b8;
+    border-radius: 0.4rem;
+}
+
+.example-box h4 {
+    margin-top: 0;
+}
+
+.example-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* Give the next learning step a distinct visual destination. */
+
+.next-step {
+    margin: 2rem 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid #174e52;
+    border-radius: 0.75rem;
+    background-color: #123d41;
+    color: #fffdf7;
+}
+
+.next-step h2 {
+    margin: 0 0 0.75rem;
+    color: #fffdf7;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+}
+
+.next-step p {
+    max-width: 60ch;
+}
+
+.next-step .button-link {
+    background-color: #e4c78e;
+    color: #123d41;
+}
+
+.next-step .button-link:hover {
+    background-color: #f0d8aa;
+}
+
+.next-step a:focus-visible {
+    outline: 3px solid #fffdf7;
+    outline-offset: 4px;
+}
+
+/* FURTHER READING: separate each resource into a card. */
+
+.resource-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.resource-list li {
+    padding: 1rem;
+    border: 1px solid #c7b998;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+}
+
+.resource-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.25rem 0;
+    font-weight: 700;
+}
+
+.resource-list p {
+    margin: 0.5rem 0 0;
+}
+
+.resource-list li:hover,
+.resource-list li:focus-within {
+    background-color: #edf3ef;
+    border-color: #174e52;
+}
+
+@media (min-width: 48rem) {
+    .resource-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TRY IT: text-size and light/dark demonstrations. */
+#sample-text,
+.theme-sample {
+    padding: 1rem;
+    border: 2px solid #737373;
+    background-color: #ffffff;
+    color: #202124;
+}
+
+#sample-text {
+    margin-top: 1rem;
+    border-radius: 0.4rem;
+}
+
+.theme-sample.dark-theme {
+    background-color: #202124;
+    color: #f5f7fa;
+}
+
+/* PRACTICE FORM: clear labels and comfortable input fields. */
+
+.practice-form label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+}
+
+.practice-form input {
+    display: block;
+    width: 100%;
+    max-width: 28rem;
+    min-height: 3rem;
+    margin: 0.375rem 0 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid #71817d;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    color: #28343b;
+}
+
+.practice-form input:hover {
+    border-color: #174e52;
+}
+
+.practice-form input:focus-visible {
+    border-color: #174e52;
+    background-color: #f8fcfa;
+}
+
+.practice-form button[type="submit"] {
+    background-color: #174e52;
+    color: #ffffff;
+}
+
+.practice-form button[type="submit"]:hover {
+    background-color: #103b3e;
+}
+
+.field-hint {
+    margin: 0.25rem 0 0.5rem;
+    color: #46534f;
+    font-size: 0.9375rem;
+}
+
+/* CHECKLIST: larger checkboxes and clickable labels. */
+.accessibility-checklist {
+    list-style: none;
+    padding: 0;
+}
+
+.accessibility-checklist li {
+    margin-bottom: 1rem;
+}
+
+.accessibility-checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid #c7b998;
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+.accessibility-checklist input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    margin: 0.2rem 0 0;
+    accent-color: #174e52;
+    cursor: pointer;
+}
+
+.accessibility-checklist label:hover,
+.accessibility-checklist label:focus-within {
+    background-color: #edf3ef;
+}
+
+/* Highlight a row when its checkbox is checked. */
+
+.accessibility-checklist label:has(input:checked) {
+    background-color: #e2eeea;
+    border-color: #174e52;
+    box-shadow: inset 4px 0 0 #174e52;
+}
+
+/* Make the changing progress count easy to find. */
+
+#checklist-progress {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0.5rem 0 1rem;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    background-color: #174e52;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* RESPONSIVE LAYOUT: stacked navigation and wider Home cards. */
+@media (max-width: 40rem) {
+    nav ul {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
+
+@media (min-width: 48rem) {
+    .topic-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible by Design | Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="navigation.js" defer></script>
+</head>
+
+<body class="home-page">
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Accessible by Design</h1>
+
+        <nav aria-label="Main navigation">
+            <button type="button" id="menu-toggle" aria-controls="navigation-links" aria-expanded="true" hidden>
+                Menu
+            </button>
+
+            <ul id="navigation-links">
+                <li>
+                    <a href="index.html" aria-current="page">Home</a>
+                </li>
+                <li>
+                    <a href="basics.html">Accessibility Basics</a>
+                </li>
+                <li>
+                    <a href="try-it.html">Try It</a>
+                </li>
+                <li>
+                    <a href="checklist.html">Checklist</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <section class="home-hero">
+            <div class="hero-copy">
+                <p class="eyebrow">
+                    A beginner's accessibility workshop
+                </p>
+
+                <h2>Make websites easier to use</h2>
+
+                <p class="lead">
+                    Learn how readable text, clear navigation, and helpful
+                    feedback improve the experience of using a website.
+                </p>
+
+                <p>
+                    Web accessibility means designing and building websites
+                    so people with disabilities can use them. Explore the
+                    basics, try the examples, and put what you learn into practice.
+                </p>
+            </div>
+
+            <div class="hero-visual">
+                <img src="images/home-inventor.png" alt="" class="page-illustration" width="1672" height="941">
+
+                <p class="illustration-caption">
+                    Welcome to the workshop, where thoughtful design
+                    starts with the person using it.
+                </p>
+            </div>
+
+            <a href="basics.html" class="button-link hero-start">
+                Start with the basics
+            </a>
+        </section>
+
+        <section>
+            <h2>Choose where to start</h2>
+
+            <div class="topic-grid">
+                <article class="topic-card">
+                    <h3>
+                        <a href="basics.html">Learn the basics</a>
+                    </h3>
+                    <p>
+                        Learn about readable text, keyboard access,
+                        image descriptions, and helpful forms.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <h3>
+                        <a href="try-it.html">Try the examples</a>
+                    </h3>
+                    <p>
+                        Change text size, compare color themes,
+                        and practice completing a form.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <h3>
+                        <a href="checklist.html">Review a website</a>
+                    </h3>
+                    <p>
+                        Work through a short checklist and find
+                        resources to continue learning.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-project">
+            <h2>Why I created this website</h2>
+            <p>
+                I am studying software engineering and am interested
+                in UX/UI design. I want to understand how the choices
+                I make affect the person using a website.
+            </p>
+            <p>
+                This project gives me a chance to practice those choices
+                while sharing what I am learning. My goal is to make
+                accessibility easier to understand through explanations
+                and examples people can try for themselves.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>A website project by Aaron Kuehl.</p>
+    </footer>
+</body>
+
+</html>

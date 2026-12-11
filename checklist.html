@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist | Accessible by Design</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="navigation.js" defer></script>
+    <script src="checklist.js" defer></script>
+</head>
+
+<body class="content-page">
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Accessible by Design</h1>
+
+        <nav aria-label="Main navigation">
+            <button type="button" id="menu-toggle" aria-controls="navigation-links" aria-expanded="true" hidden>
+                Menu
+            </button>
+
+            <ul id="navigation-links">
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+                <li>
+                    <a href="basics.html">Accessibility Basics</a>
+                </li>
+                <li>
+                    <a href="try-it.html">Try It</a>
+                </li>
+                <li>
+                    <a href="checklist.html" aria-current="page">Checklist</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <h2>Accessibility Checklist</h2>
+
+        <p>
+            Use these six checks to start reviewing a website.
+            Your progress is saved in this browser when storage
+            is available. This checklist is a starting point,
+            not a complete accessibility evaluation.
+        </p>
+
+        <img src="images/checklist-inventor.png" alt="" class="page-illustration" width="1672" height="941">
+        <p class="illustration-caption">
+            Time to inspect your invention. Use this checklist
+            to spot opportunities to make a website easier to use.
+        </p>
+        <section>
+            <h3>Review Your Website</h3>
+
+            <ul class="accessibility-checklist">
+                <li>
+                    <label>
+                        <input type="checkbox" id="check-headings">
+                        Do the headings clearly organize the content?
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" id="check-keyboard">
+                        Can I reach and use links and controls
+                        with a keyboard?
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" id="check-focus">
+                        Can I see which link or control has
+                        keyboard focus?
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" id="check-zoom">
+                        Does the page remain usable when I zoom in?
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" id="check-images">
+                        Do meaningful images have appropriate
+                        text alternatives?
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" id="check-forms">
+                        Are form fields labeled and required
+                        fields identified?
+                    </label>
+                </li>
+            </ul>
+
+            <p id="checklist-progress" role="status">
+                0 of 6 checks completed.
+            </p>
+
+            <button type="button" id="reset-checklist">
+                Reset Checklist
+            </button>
+
+            <p id="save-status"></p>
+        </section>
+
+        <section>
+            <h3>Further Reading</h3>
+
+            <p>
+                Explore these resources from the World Wide Web
+                Consortium to continue learning about accessibility.
+            </p>
+
+            <ul class="resource-list">
+                <li>
+                    <a href="https://www.w3.org/WAI/tips/designing/">
+                        Designing for Web Accessibility
+                    </a>
+
+                    <p>
+                        Practical tips about colors, navigation,
+                        forms, and page layouts.
+                    </p>
+                </li>
+
+                <li>
+                    <a href="https://www.w3.org/WAI/test-evaluate/easy-checks/">
+                        Easy Checks for Web Accessibility
+                    </a>
+
+                    <p>
+                        Introductory checks that explain what to
+                        examine and why it matters.
+                    </p>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>A website project by Aaron Kuehl.</p>
+    </footer>
+</body>
+
+</html>
