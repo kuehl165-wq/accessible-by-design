@@ -12,7 +12,7 @@ I created this project to practice HTML, CSS, and JavaScript while learning how 
 | --- | --- |
 | Live website | [Open Accessible by Design](https://kuehl165-wq.github.io/accessible-by-design/) |
 | Source code | Available in this GitHub repository. |
-| Final documentation PDF | Pending — will be added before submission. |
+| Final documentation PDF | [Read the final project report](Accessible_by_Design_Final_Report.pdf) |
 | Video demonstration | Pending — will be added before submission. |
 
 ## Target audience
